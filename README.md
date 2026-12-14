@@ -13,3 +13,6 @@ See docs/COMPONENTS.md and docs/ARCHITECTURE.md. The research target is 300+ com
 
 ## Status
 Initial local CRM core; external dependencies are candidates, not installed or audited. Website integration requires private deployment, authentication, tenant authorization and a versioned API.
+
+## Commercial access and campaign studio
+See [commercial SaaS design](docs/COMMERCIAL_SAAS.md). The cloud pilot requires authenticated identity plus an active paid subscription or an explicit internal grant. Apply both numbered migrations. Registration is unpaid by default; checkout and delivery are not enabled. Campaign drafts are tenant-scoped and never send messages. Live verification is pending.
