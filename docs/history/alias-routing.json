@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "repository": "Bowc92/Adapt2us-CRM",
+  "productId": "crm",
+  "scope": "historical-routing-only; preserve existing source and architecture",
+  "primaryRecords": [],
+  "relatedRecords": [],
+  "aliasGroups": [
+    {
+      "aliases": [
+        "Business Cloud"
+      ],
+      "role": "integration-reference",
+      "note": "workspace service; no separate repo yet"
+    }
+  ],
+  "architecture": {
+    "path": "docs/history/CONSOLIDATED_ARCHITECTURE.md",
+    "baselineBlobSha": "6338ca58880232b122446d78130bbc2362eab9bf"
+  },
+  "rule": "Historical names are discovery keys, not separate products or proof of migrated code. Keep original branches, source, licenses and existing behavior. Do not change runtime or publish private archives based on this index."
+}
