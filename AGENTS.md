@@ -13,3 +13,9 @@ Follow [OPEN_SOURCE_POLICY.md](docs/OPEN_SOURCE_POLICY.md). Required components 
 
 ## Commercial product mandate
 Build for paying external customers from the beginning, not just ADAPT2US internal usage. Follow [PRODUCT_CHARTER.md](docs/PRODUCT_CHARTER.md) for tenant isolation, subscription entitlements, customer onboarding, configurable workflows, portability, security, supportability, cost control and release gates. No feature may bypass authorization or assume a single company. Pricing and paid commitments require owner approval; production readiness requires recorded evidence.
+
+
+## ADAPT2US shared framework v1.0
+The adapt2us.product.json descriptor is a target compatibility declaration, not proof of live integration or an authorization source. Preserve standalone operation where required, stable versioned integration interfaces, independent product and enterprise bundle entitlements, tenant/product authorization, scoped identity, product-owned data and retention, accessible shared brand/design conventions, portable storage and sync, provider-neutral local-first AI, open-source license compliance and zero additional expenditure without owner approval. Integrate via authenticated adapters; do not share unrestricted databases or tokens across product boundaries. Test standalone and integrated operation, authorization, upgrades, rollback and failure behavior before release. Do not publish private code, secrets, customer data or proprietary assets. Existing product-specific instructions remain in force.
+
+Standalone subscription-based CRM and optional enterprise workspace module. Preserve CRM product charter, paid access and verified internal exemptions; workspace bundle rights must be explicitly resolved. Do not export CRM data into other products by default.
