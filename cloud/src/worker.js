@@ -72,6 +72,25 @@ export default {
      return json({tenant:member.name,role,organizations:counts.results[0].total,today:counts.results[0].today,...msg.results[0],recent:recent.results});
     }
    }
+   if(req.method==='GET'&&u.pathname==='/api/v1/campaigns'){
+    const page=await env.DB.prepare('SELECT id,name,subject,status,created_at FROM campaign_drafts WHERE tenant_id=? ORDER BY created_at DESC,id LIMIT 100').bind(tenant).all();
+    const eligible=await env.DB.prepare("SELECT COUNT(*) AS total FROM subscriber_permissions WHERE tenant_id=? AND state='opted_in'").bind(tenant).first();
+    return json({drafts:page.results,eligibleSubscribers:eligible.total,deliveryEnabled:false});
+   }
+   if(req.method==='POST'&&u.pathname==='/api/v1/campaigns'){
+    if(!['owner','staff'].includes(role)||req.headers.get('Origin')!==u.origin)return json({error:'Forbidden'},403);
+    if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'JSON required'},415);
+    const reader=req.body?.getReader();if(!reader)return json({error:'Body required'},400);
+    let size=0,body='';const decoder=new TextDecoder();
+    while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>16000){await reader.cancel();return json({error:'Body too large'},413);}body+=decoder.decode(value,{stream:true});}body+=decoder.decode();
+    let input;try{input=JSON.parse(body);}catch{return json({error:'Invalid campaign'},400);}
+    if(!input||Object.keys(input).some(k=>!['name','subject','body'].includes(k))||!['name','subject','body'].every(k=>typeof input[k]==='string'&&input[k].trim())||input.name.length>100||input.subject.length>200||input.body.length>10000||/[\r\n]/.test(input.subject))return json({error:'Invalid campaign'},400);
+    const id=crypto.randomUUID();
+    await env.DB.batch([
+     env.DB.prepare("INSERT INTO campaign_drafts(id,tenant_id,name,subject,body,created_by) VALUES(?,?,?,?,?,?)").bind(id,tenant,input.name.trim(),input.subject.trim(),input.body,email),
+     env.DB.prepare("INSERT INTO audit_events(tenant_id,actor,action,subject) VALUES(?,?,'campaign_draft_created',?)").bind(tenant,email,id)]);
+    return json({id,status:'draft',deliveryEnabled:false},201);
+   }
    if(req.method==='POST'&&u.pathname==='/api/v1/organizations'){
     if(!['owner','staff'].includes(role)||req.headers.get('Origin')!==u.origin)return json({error:'Forbidden'},403);
     if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'JSON required'},415);
