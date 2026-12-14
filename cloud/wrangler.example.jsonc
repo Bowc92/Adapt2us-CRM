@@ -1,0 +1,24 @@
+{
+  "name": "adapt2us-crm",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "crm.adapt2us.com",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "adapt2us-crm",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ACCESS_AUDIENCE": "REPLACE_WITH_ACCESS_AUDIENCE"
+  }
+}
