@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "frameworkVersion": "1.0",
+  "productId": "crm",
+  "displayName": "ADAPT2US CRM",
+  "distribution": "individual-product",
+  "role": "product-runtime",
+  "canonicalHost": "crm.adapt2us.com",
+  "integrationStatus": "contract-only",
+  "standaloneRequired": true
+}
